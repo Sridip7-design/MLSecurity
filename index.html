@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ML Security - Parul University Example</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+margin:0;
+background:#f4f6ff;
+color:#333;
+}
+
+header{
+background:#1a237e;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+header h1{
+margin:0;
+}
+
+.container{
+width:90%;
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:20px 0;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.02);
+}
+
+.card h2{
+color:#1a237e;
+}
+
+.quiz{
+background:#fff3cd;
+padding:20px;
+border-radius:10px;
+}
+
+button{
+background:#1a237e;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#3949ab;
+}
+
+.result{
+font-weight:bold;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Machine Learning Security</h1>
+<p>Example from AI/ML Department - Parul University</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Project Scenario</h2>
+<p>
+Students from the AI/ML department created a system called 
+<b>AI Relationship Prediction Model</b>.
+</p>
+
+<p>
+The model predicts student behaviour using data like:
+</p>
+
+<ul>
+<li>Library activity</li>
+<li>Coding hours</li>
+<li>Canteen time</li>
+</ul>
+
+<p>
+But some smart students start attacking the ML system 😄
+</p>
+</div>
+
+<div class="card">
+<h2>1. Data Poisoning Attack</h2>
+
+<p>Attackers modify the training dataset.</p>
+
+<pre>
+Original Data
+Library Student → Serious
+Coding Student → Hardworking
+</pre>
+
+<pre>
+Modified Data
+Library Student → Boring
+Coding Student → No Social Life
+</pre>
+
+<p>The ML model learns wrong information.</p>
+
+</div>
+
+<div class="card">
+<h2>2. Adversarial Attack</h2>
+
+<p>
+Face Recognition Attendance System is installed in the lab.
+</p>
+
+<p>
+A student enters wearing:
+</p>
+
+<ul>
+<li>Cap</li>
+<li>Mask</li>
+<li>Large glasses</li>
+</ul>
+
+<p>
+System Prediction:
+<b>Visiting Professor</b> 😂
+</p>
+
+</div>
+
+<div class="card">
+<h2>3. Model Stealing</h2>
+
+<p>
+Another student keeps sending thousands of API requests to the ML system.
+</p>
+
+<p>
+By observing predictions, he recreates the same model and launches his own startup.
+</p>
+
+<p>
+This is called <b>Model Stealing</b>.
+</p>
+
+</div>
+
+<div class="card">
+<h2>4. Privacy Leakage</h2>
+
+<p>
+The ML model was trained with student data:
+</p>
+
+<ul>
+<li>Marks</li>
+<li>Attendance</li>
+<li>Exam scores</li>
+</ul>
+
+<p>
+If someone asks the model:
+</p>
+
+<pre>
+Which student failed the ML exam?
+</pre>
+
+<p>
+And the model answers it — private information is leaked.
+</p>
+
+</div>
+
+<div class="card quiz">
+
+<h2>Quick Quiz</h2>
+
+<p>Which attack modifies the training dataset?</p>
+
+<input type="radio" name="q1" value="a"> Adversarial Attack<br>
+<input type="radio" name="q1" value="b"> Data Poisoning<br>
+<input type="radio" name="q1" value="c"> Model Stealing<br><br>
+
+<button onclick="checkAnswer()">Submit</button>
+
+<p class="result" id="result"></p>
+
+</div>
+
+</div>
+
+<script>
+
+function checkAnswer(){
+
+let options=document.getElementsByName("q1");
+let answer="";
+
+for(let i=0;i<options.length;i++){
+if(options[i].checked){
+answer=options[i].value;
+}
+}
+
+if(answer==="b"){
+document.getElementById("result").innerHTML="Correct! Data Poisoning modifies training data.";
+}
+else{
+document.getElementById("result").innerHTML="Wrong! Try again.";
+}
+
+}
+
+</script>
+
+</body>
+</html>
